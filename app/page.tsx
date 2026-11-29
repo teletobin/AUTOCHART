@@ -32,6 +32,8 @@ type SelectedItem = {
   quantityMode?: "visits" | "scaled" | "manual";
   // quantityMode가 "manual"일 때 차팅에 쓸 줄(가격 앞부분까지) 직접 입력값.
   manualQtyText?: string;
+  // 세전 금액 없이 직접 입력한 시술. 차트에 가격 없이 "시술명 1-1"로만 나간다.
+  noPrice?: boolean;
 };
 
 function computeUnitPrice(item: SelectedItem): number {
@@ -777,10 +779,10 @@ export default function Home() {
     if (qtyPopup) setQtyManualInput(qtyPopup.manualDefault);
   }, [qtyPopup]);
   function addManualItem() {
-    const price = Number(manualPrice);
-    if (!manualName.trim() || !price || price <= 0) return;
+    const price = Number(manualPrice) || 0;
+    if (!manualName.trim()) return;
     const id = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
-    setSelectedItems((prev) => [...prev, { id, name: manualName.trim(), basePrice: price, count: 1, unused: false, displayed: true, category: manualCategory ?? undefined }]);
+    setSelectedItems((prev) => [...prev, { id, name: manualName.trim(), basePrice: price, count: 1, unused: false, displayed: true, category: manualCategory ?? undefined, noPrice: price <= 0 }]);
     setManualName(""); setManualPrice(""); setManualCategory(null);
   }
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -868,6 +870,7 @@ export default function Home() {
     );
     const sortedNormalItems = [...unclassified, ...classified];
     const itemLines = sortedNormalItems.map((i) => {
+      if (i.noPrice) return `${i.name} 1-1`;
       // 시술명 끝의 "N회"는 "N-1" 표기로 옮겨 붙인다 (없으면 "1-1").
       const { base, n, raw } = getDisplayNameParts(i);
       // 제모 시술 중 "구독권"이 포함된 이름은 예외 규칙: 만료일을 "구독권" 옆에 붙이고,
@@ -1308,7 +1311,7 @@ export default function Home() {
                       whiteSpace: "pre-line",
                     }}
                   >
-                    {"검색해서 시술을 추가하는 것보다 직접 입력이 더 빠른 경우 사용하세요. 우측 차트에 세후 금액으로 자동 계산됩니다.\n\n예) 얼굴점 CO2 5개 / 60000 (세전금액) 입력\n\n얼굴점 CO2 5개 1-1  66,000원  으로 차트가 생성됩니다."}
+                    {"검색해서 시술을 추가하는 것보다 직접 입력이 더 빠른 경우 사용하세요. 우측 차트에 세후 금액으로 자동 계산됩니다.\n\n예) 얼굴점 CO2 5개 / 60000 (세전금액) 입력\n\n얼굴점 CO2 5개 1-1  66,000원  으로 차트가 생성됩니다.\n\n세전 금액을 비우면 가격 없이 시술명 1-1만 차트에 들어갑니다."}
                   </div>
                 )}
               </div>
@@ -1342,8 +1345,8 @@ export default function Home() {
                   </div>
                 )}
               </div>
-              <button onClick={addManualItem} disabled={!manualName.trim() || !manualPrice}
-                style={{ height: 36, boxSizing: "border-box", padding: "0px 12px", fontSize: 13, flexShrink: 0, background: C.page, color: C.primary, border: `1px solid ${C.border}`, borderRadius: 8, fontWeight: 500, cursor: !manualName.trim() || !manualPrice ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <button onClick={addManualItem} disabled={!manualName.trim()}
+                style={{ height: 36, boxSizing: "border-box", padding: "0px 12px", fontSize: 13, flexShrink: 0, background: C.page, color: C.primary, border: `1px solid ${C.border}`, borderRadius: 8, fontWeight: 500, cursor: !manualName.trim() ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 추가
               </button>
             </div>
