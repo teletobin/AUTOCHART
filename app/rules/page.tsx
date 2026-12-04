@@ -858,14 +858,6 @@ export default function RulesPage() {
           >
             전지점 공통 설정
           </button>
-          <a
-            href="https://teletobin.github.io/development.report/"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ marginLeft: "auto", padding: "4px 10px", fontSize: 11, fontWeight: 600, color: C.sub, border: "1px solid #ccc", borderRadius: 999, textDecoration: "none", whiteSpace: "nowrap" }}
-          >
-            기획·개발 리포트
-          </a>
         </div>
       </div>
 
