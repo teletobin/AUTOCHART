@@ -22,10 +22,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         {children}
-        {/* 화면에는 보이지 않지만 페이지 소스에 남는 저작권 표기 (메인·상세설정 공통) */}
-        <footer hidden style={{ textAlign: "center" }}>
-          COPYRIGHT © EUNBIN GA. Developed and planned by EUNBIN GA.
-        </footer>
       </body>
     </html>
   );
