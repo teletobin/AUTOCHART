@@ -196,7 +196,7 @@ function CountDial({ count, onChange }: { count: number; onChange: (count: numbe
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  wrap:    { display: "flex", flexDirection: "column", minHeight: "100vh", background: C.page, color: C.primary, fontFamily: "Pretendard, -apple-system, sans-serif" },
+  wrap:    { display: "flex", flexDirection: "column", minHeight: "100vh", minWidth: 800, background: C.page, color: C.primary, fontFamily: "Pretendard, -apple-system, sans-serif" },
   header:  { background: C.surface, padding: "14px 0", position: "sticky", top: 0, zIndex: 100 },
   headerInner: { maxWidth: MAX_WIDTH, margin: "0 auto", padding: "0 20px", boxSizing: "border-box" as const, display: "flex", alignItems: "center", justifyContent: "space-between" },
   logo:    { display: "flex", alignItems: "center", gap: 10, fontWeight: 600, fontSize: 21, color: C.primary },
